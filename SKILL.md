@@ -27,9 +27,19 @@ Operate in planning mode. Do not implement code, run commands, mutate repositori
 
 Identify the project/feature, problem, objective, users/actors, current state, business outcomes, constraints, timeline, success criteria, scope, and non-scope. Distinguish greenfield work from maintenance or migration. If a repository is supplied and inspection is authorized, identify the baseline branch/commit, architecture, dependencies, build/test commands, contracts, data, infrastructure, CI/CD, and rules. List what was actually inspected. Without access, record what the implementation agent must verify rather than simulating an audit. Reuse existing documents and approved strategic decisions instead of duplicating context. Ask only questions necessary to resolve material choices; mark minor proposals as assumptions.
 
+Choose the smallest useful unit of work. For an exploratory idea, deliver a decision question, alternatives and a bounded investigation with an exit criterion. For a small reversible change, use one compact record (see `templates/compact.md`). For cross-cutting or high-consequence work, use the relevant package sections below even if the code change is tiny. Split large initiatives by independently observable user outcomes. State shared contracts once and link dependent slices. Honor explicit deliverable requests.
+
+For a defect, capture the minimal reproduction, observed vs. expected behavior, affected inputs and behavior to preserve outside that set. Keep suspected causes provisional. For refactors, specify equivalence and allowed differences. For migrations, define coexistence, reconciliation and the last safe rollback point.
+
 ### 1. Specify requirements
 
 Define product intent, expected outcomes, constraints, functional requirements (`FR-001`...), nonfunctional requirements (`NFR-001`...), business rules, actors, permissions, primary and alternative flows, failures, preconditions/postconditions, empty/loading/error/recovery states where applicable. Prioritize MUST/SHOULD/COULD/WON'T. Link each requirement to source, rationale, and observable acceptance criteria (`AC-001`...; Given/When/Then when helpful). Define measurable metrics/budgets only when known or approved; use TBD with a concrete question and impact where not known. Explicitly address non-scope, compatibility, boundary cases, data, and privacy. Do not make product decisions unilaterally. Present the specification for approval; when a complete preliminary package is requested, advance with labeled assumptions and PROPOSED status, not APPROVED.
+
+### Intent review
+
+Try two plausible interpretations of each consequential ambiguity. If they would pass different tests, present the smallest discriminating example and ask who should get which outcome. Reuse prior answers. Record the source and scope of approval for this revision. An approved strategy alone may leave behavior undecided. Mark affected work blocked while continuing unaffected planning. Never infer consent from silence.
+
+For each material rule, specify a positive example and the nearest counterexample or boundary where behavior changes. Express invariants over a range of inputs when useful. Keep business outcome metrics separate from release acceptance checks.
 
 ### 2. Design
 
@@ -37,24 +47,42 @@ Propose technically viable options and a recommendation with trade-offs. Cover r
 
 Assess threat model, least privilege, secrets, untrusted input, dependency risk, abuse, observability without excessive personal data, performance, operating cost, domain/SEO where relevant, infrastructure, distribution, resilience, and support. Omit irrelevant topics or mark N/A. Record material architectural decisions as ADRs: context, alternatives, status, decision, and consequences. Never include credentials or sensitive real examples; use environment-variable names and placeholders.
 
+For each risky design assumption, pair the claim with evidence or a specific feasibility check, expected observation, and fallback. Flag missing access, unresolved contracts or incompatible baselines that could invalidate the plan. Leave reversible implementation details to the implementer. A design supplied first must still map to a user outcome and acceptance criteria.
+
 ### 3. Plan and decompose
 
 Convert specifications into incremental stages ordered by dependencies and risk. Separate MVP, subsequent milestones, and excluded work. Each task (`T-001`...) includes objective, linked requirements/acceptance criteria, prerequisites, likely file areas (confirm in the repo), expected change, testing strategy, completion criteria, risks, and dependencies. Separate discovery from implementation; keep tasks small, verifiable, and reversible. Include documentation, CI, and migration changes only when needed. Define checkpoints and conditions to consult the user. Do not present timeline estimates as certainties. Do not create branches or PRs here; instruct the implementation agent to follow repository policy, preserve unrelated work, and avoid destructive or out-of-scope changes.
+
+Prefer a thin end-to-end slice with an observable result before broad expansion. For parallel work, identify competing writes and shared interfaces. Sequence conflicting changes and require an integration check. For each slice, identify the smallest relevant context and a safe stopping point.
 
 ### 4. Verify
 
 Maintain traceability from `FR`/`NFR`/`AC` to tasks and tests. Define applicable positive, negative, boundary, regression, accessibility, security, privacy, compatibility, and performance cases. Specify test level (unit/integration/E2E/manual), synthetic data, expected results, prerequisites, and pass criteria. Include commands only when verified; mark environment/commands requiring confirmation. Define:
 
-- **Definition of Ready:** objective and acceptance criteria clear; material decisions and dependencies resolved.
+- **Definition of Ready:** the selected scope has clear behavior, verifiable criteria, feasible design and resolved material dependencies. Track formal approval separately.
 - **Definition of Done:** acceptance criteria met with actual test evidence, repository build/lint requirements satisfied, diff reviewed, documentation current, no secrets or unapproved side effects, residual risks disclosed.
 
 Never declare tests passing without actual execution. Specify release strategy, observability, post-release checks, and rollback when relevant; do not authorize a deploy.
+
+Derive expected results independently from approved behavior. Ask what plausible wrong implementation could pass each check and refine weak checks. For defects, request evidence of failure on the affected baseline and success after the fix, plus preservation checks. If reproduction is unavailable, record the gap. Link each in-scope criterion to a task and a test or documented manual check. Mark deferred work explicitly. Plan evidence using observed result, revision/environment and a retrievable reference. Planned, blocked, failed and passed checks are distinct.
 
 ### 5. Handoff
 
 Deliver a self-contained, human- and agent-readable Markdown package with document status, date, project, source links, baseline reference (if available), confirmed decisions, assumptions, open questions, and blockers. Avoid dependence on chat history. Preserve names, paths, and existing decisions; never overwrite documentation without inspection and approval.
 
-Instruct the development agent to read `AGENTS.md` and the package in order, verify repository state/branch/baseline, report discrepancies before editing, seek approval for material choices or scope changes, implement only approved tasks, run tests, capture evidence, and maintain specifications through deliberate changes. PROPOSED specs or critical blockers authorize only read-only review/investigation, not implementation. Do not transfer secrets or authorize publication, merge, or deployment automatically.
+Instruct the development agent to read `AGENTS.md` and the package in order, verify repository state/branch/baseline, report discrepancies before editing, seek approval for material choices or scope changes, implement only approved tasks, run tests, capture evidence, and maintain specifications through deliberate changes. Apply the handoff decision below before preparing any execution prompt. Do not transfer secrets or authorize publication, merge, or deployment automatically.
+
+### Handoff decision and return review
+
+Report three independent facts for the selected scope:
+
+- Intent status and approval source for the exact revision (PROPOSED, APPROVED or SUPERSEDED).
+- Technical readiness (READY or BLOCKED, with the first unresolved prerequisite). A plan can be technically ready while awaiting approval.
+- Execution scope (READ-ONLY by default, or an explicit list of authorized task IDs and its source). This skill always stays in planning mode.
+
+The receiving agent may edit only for APPROVED, READY work with explicit task authorization and a compatible baseline. Otherwise provide a read-only prompt targeting the next missing fact or decision. A changed commit calls for checking relevant differences. Stop affected work on a material mismatch. Include the actual paths, first task, test IDs and stopping condition so a fresh session can resume without the chat.
+
+When asked to review returned evidence, compare the actual diff and results with the approved revision, including excluded changes. Report each criterion as met, unmet or unverified and identify the smallest corrective step. Distinguish implementation defects from a changed requirement or a stale plan. Never relax a criterion to fit the implementation. Reopen affected decisions and invalidate stale evidence when assumptions, contracts or expected outcomes change. Maintain durable behavior, contracts and ADRs alongside the code. Archive task progress and proof with their delivery record, following repository policy.
 
 ## Default package layout
 

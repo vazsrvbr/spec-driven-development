@@ -22,5 +22,11 @@
 ## Acceptance criteria
 - AC-001 — Given [precondition], when [action], then [observable result].
 
+## Behavior boundaries
+[For consequential rules, pair an example with a near miss. For defects include reproduction, observed and expected results, and unaffected behavior. Separate hypotheses from evidence.]
+
+## Approval record
+[Scope, version, decision source and date. Identify exactly which work an unresolved choice blocks.]
+
 ## Confirmed decisions, assumptions and open questions
 [Distinguish confirmed decisions from proposals; identify blockers and owners if known.]

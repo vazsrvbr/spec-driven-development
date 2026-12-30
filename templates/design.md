@@ -11,6 +11,9 @@
 ## Alternatives and recommendation
 [Trade-offs, risk, cost, maintenance, compatibility; explain the simplest adequate choice.]
 
+## Feasibility
+[For each critical assumption list evidence or the smallest check, expected result, fallback and affected tasks.]
+
 ## Components, interfaces and data flow
 [Responsibilities; contracts, state model, diagrams or examples where useful.]
 
