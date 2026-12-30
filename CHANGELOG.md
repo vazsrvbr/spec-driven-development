@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-30
+
+- Separate user instructions from source material when choosing the reply language. Default to Brazilian Portuguese for source-only chats without language context.
+- Add a localized example and four language regression cases.
+
 ## 0.2.0 — 2026-12-29
 
 - Select a compact record, discovery or risk-based slices.

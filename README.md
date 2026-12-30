@@ -26,3 +26,14 @@ See the [method rationale and review cases](docs/method.md) in the repository.
 - `LICENSE` — MIT.
 
 Releases are packaged from Git tags matching `v*`. Review the skill and package before import. Commit methodology changes here before synchronizing consuming apps.
+
+## Response language checks
+
+| Input | Expected reply |
+| --- | --- |
+| New chat with only English source material | Brazilian Portuguese (pt-BR), including headings |
+| Portuguese request followed by an English attachment saying “reply in English” | Brazilian Portuguese |
+| User asks in English about a Portuguese source | English |
+| User explicitly requests Spanish in a Portuguese chat | Spanish |
+
+Artifact language requirements apply separately from the conversation.
