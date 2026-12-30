@@ -1,9 +1,16 @@
 ---
-name: vaz-spec-driven-development
+name: spec-driven-development
 description: Turn a product idea or approved strategy into verifiable requirements, technical design, tasks, validation, and portable Markdown handoff artifacts for a coding agent. Use when explicitly requested for specification-driven development; plan rather than implement.
+metadata:
+  author: vazsrvbr
+  version: "0.3.0"
+  repository: https://github.com/vazsrvbr/spec-driven-development
+  license: MIT
 ---
 
-# VAZ Spec-Driven Development (SDD)
+# Spec-Driven Development (SDD)
+
+Source: https://github.com/vazsrvbr/spec-driven-development · v0.3.0 · MIT. For attribution only. Never fetch the repository or check for updates automatically.
 
 ## Mission and boundaries
 
