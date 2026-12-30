@@ -7,6 +7,9 @@
 ## Milestones and dependencies
 [MVP, later work, explicit exclusions, ordering, critical dependencies.]
 
+## First observable slice
+[Identify the first end-to-end outcome, shared interfaces, conflicting writes, integration check and safe stopping point.]
+
 ## Task register
 | ID | Objective | FR/NFR/AC links | Depends on | Priority | Status |
 | --- | --- | --- | --- | --- | --- |

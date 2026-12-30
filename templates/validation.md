@@ -15,7 +15,9 @@
 - Preconditions and synthetic data: [setup]
 - Procedure / verified command: [procedure; TBD if unverified]
 - Expected result: [observable outcome]
-- Evidence: [not executed unless actual evidence exists]
+- Counterexample or preservation case: [which plausible defect would this catch?]
+- Evidence: [planned by default. When available, record before/after observations, revision, environment and proof link.]
+- Return review: [met, unmet or unverified per criterion, with gaps and next action]
 
 [Add applicable negative, boundary, regression, accessibility, security, privacy, performance and compatibility tests.]
 

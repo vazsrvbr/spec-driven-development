@@ -10,6 +10,14 @@ Example request: “Use VAZ Spec-Driven Development to turn this approved featur
 
 Instructions are written in US English; responses match the conversation language/register, and artifacts respect repository language conventions or user instructions. No private source access or external mutation is authorized by this skill itself.
 
+## Working method
+
+Start with the smallest observable outcome. A reversible edit can fit in one record. A migration may need multiple slices and evidence of compatibility. Keep the approved behavior current. Capture execution evidence separately and review it against the approved criteria when it returns.
+
+The handoff distinguishes product approval, technical readiness and authority to edit. Only their intersection permits an implementation prompt for the receiving agent. The skill itself remains planning-only.
+
+See the [method rationale and review cases](docs/method.md) in the repository.
+
 ## Files
 
 - `SKILL.md` — source of truth for the skill.
